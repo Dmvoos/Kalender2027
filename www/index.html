@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FBF9F4" />
+  <meta name="description" content="Kalender 2027 ramah lansia dengan penanggalan Masehi, Jawa, Tionghoa (Imlek), dan Tanggal Merah resmi." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <title>Kalender 2027 — Nenek &amp; Kakek</title>
+  <style>
+    :root {
+      /* Storybook Editorial Atlas — High-Contrast Senior Edition */
+      --bg-paper: #F5F1E6;
+      --surface-card: #FFFFFF;
+      --surface-warm: #FBF9F4;
+      --ink-main: #151816;
+      --ink-body: #343A36;
+      --ink-muted: #5A625D;
+
+      --red-libur: #B8291B;
+      --red-soft: #FDECE8;
+      --red-border: #E5A59C;
+
+      --amber-cuti: #8F4700;
+      --amber-soft: #FEF3DC;
+      --amber-border: #E5C17B;
+
+      --green-jawa: #1D5C3F;
+      --green-soft: #E7F3EC;
+      --green-border: #8DC2A7;
+
+      --gold-fest: #9C6C0C;
+      --border-soft: #D6CCBA;
+      --border-strong: #9E937F;
+
+      /* Adjustable Accessibility Scale (Sedang / Besar / Ekstra) */
+      --scale-hero: 21px;
+      --scale-info: 15px;
+      --scale-month: 18px;
+      --scale-num: 19px;
+      --scale-pasaran: 9.5px;
+      --scale-sub: 8.5px;
+      --scale-list: 15px;
+      --cell-min-h: 58px;
+    }
+
+    body.font-besar {
+      --scale-hero: 23px;
+      --scale-info: 16.5px;
+      --scale-month: 19.5px;
+      --scale-num: 21px;
+      --scale-pasaran: 10px;
+      --scale-sub: 9px;
+      --scale-list: 16.5px;
+      --cell-min-h: 64px;
+    }
+
+    body.font-ekstra {
+      --scale-hero: 26px;
+      --scale-info: 18.5px;
+      --scale-month: 21px;
+      --scale-num: 23px;
+      --scale-pasaran: 10.5px;
+      --scale-sub: 9.5px;
+      --scale-list: 18px;
+      --cell-min-h: 72px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: rgba(184, 41, 27, 0.14);
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      background: var(--bg-paper);
+      color: var(--ink-main);
+      font-family: 'Roboto', 'Noto Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.4;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: calc(8px + env(safe-area-inset-top)) 10px calc(24px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    /* ===== Top Bar ===== */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 2px 0 4px;
+      min-width: 0;
+    }
+
+    .app-title {
+      font-family: Georgia, 'Noto Serif', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink-main);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-pill {
+      min-height: 42px;
+      padding: 6px 10px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-card);
+      color: var(--ink-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .btn-pill:active {
+      transform: scale(0.97);
+      background: var(--surface-warm);
+    }
+
+    .btn-pill.speak {
+      border-color: var(--green-jawa);
+      background: var(--green-soft);
+      color: var(--green-jawa);
+    }
+
+    /* ===== Hero Card: Selected Date / Hari Ini ===== */
+    .hero-card {
+      background: var(--surface-card);
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(21, 24, 22, 0.06);
+    }
+
+    .hero-card.is-holiday {
+      border-color: var(--red-libur);
+    }
+
+    .hero-card.is-cuti {
+      border-color: var(--amber-cuti);
+    }
+
+    .hero-status {
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #E8E2D4;
+      color: var(--ink-main);
+    }
+
+    .hero-card.is-holiday .hero-status {
+      background: var(--red-libur);
+      color: #FFFFFF;
+    }
+
+    .hero-card.is-cuti .hero-status {
+      background: var(--amber-cuti);
+      color: #FFFFFF;
+    }
+
+    .hero-card.is-sunday:not(.is-holiday):not(.is-cuti) .hero-status {
+      background: var(--red-soft);
+      color: var(--red-libur);
+    }
+
+    .badge-today {
+      background: var(--green-jawa);
+      color: #FFFFFF;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-body {
+      padding: 10px 12px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-date {
+      font-family: Georgia, 'Noto Serif', serif;
+      font-size: var(--scale-hero);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink-main);
+    }
+
+    .hero-card.is-holiday .hero-date,
+    .hero-card.is-sunday:not(.is-cuti) .hero-date {
+      color: var(--red-libur);
+    }
+
+    .hero-card.is-cuti .hero-date {
+      color: var(--amber-cuti);
+    }
+
+    .info-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 1.5px solid #EAE3D5;
+      padding-top: 8px;
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--surface-warm);
+      border: 1px solid #E5DEC9;
+    }
+
+    .info-item.jawa {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+    }
+
+    .info-item.china {
+      background: #FDF7EB;
+      border-color: #E7CF9D;
+    }
+
+    .info-item.note-holiday {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+    }
+
+    .info-item.note-cuti {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .info-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .info-item.jawa .info-lbl { color: var(--green-jawa); }
+    .info-item.china .info-lbl { color: var(--gold-fest); }
+    .info-item.note-holiday .info-lbl { color: var(--red-libur); }
+    .info-item.note-cuti .info-lbl { color: var(--amber-cuti); }
+
+    .info-val {
+      font-size: var(--scale-info);
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.32;
+    }
+
+    /* ===== Month Navigation ===== */
+    .nav-panel {
+      background: var(--surface-card);
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-card,
+    .nav-panel,
+    .cal-card,
+    .events-card {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .month-nav {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-nav {
+      min-height: 48px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-warm);
+      color: var(--ink-main);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .btn-nav:not(:disabled):active {
+      background: #E8E0CE;
+    }
+
+    .btn-month-pick {
+      min-height: 48px;
+      min-width: 0;
+      padding: 6px 8px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--ink-main);
+      font-family: Georgia, 'Noto Serif', serif;
+      font-size: var(--scale-month);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .btn-month-pick span {
+      display: block;
+      font-family: 'Roboto', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green-jawa);
+      margin-top: 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .quick-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .btn-quick {
+      min-height: 46px;
+      padding: 8px 8px;
+      border-radius: 11px;
+      border: 1.5px solid var(--green-border);
+      background: var(--green-soft);
+      color: var(--green-jawa);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-quick.red {
+      border-color: var(--red-border);
+      background: var(--red-soft);
+      color: var(--red-libur);
+    }
+
+    /* ===== 1-Month Calendar Grid ===== */
+    .cal-card {
+      background: var(--surface-card);
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 10px 6px 10px;
+      touch-action: pan-y;
+    }
+
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-body);
+      padding-bottom: 8px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #EAE3D5;
+    }
+
+    .leg-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .leg-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .wd-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 3px;
+      margin-bottom: 5px;
+    }
+
+    .wd-cell {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink-body);
+      padding: 3px 0;
+    }
+
+    .wd-cell.sun { color: var(--red-libur); }
+    .wd-cell.sat { color: var(--green-jawa); }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 3px;
+    }
+
+    .day-btn {
+      width: 100%;
+      min-width: 0;
+      min-height: var(--cell-min-h);
+      border-radius: 9px;
+      border: 1.5px solid #E5DEC9;
+      background: #FFFFFF;
+      padding: 4px 1px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .day-btn.empty {
+      border: none;
+      background: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .day-btn.is-sunday:not(.is-holiday):not(.is-cuti) {
+      background: #FFF9F8;
+      border-color: #F0CEC9;
+    }
+
+    .day-btn.is-holiday {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+    }
+
+    .day-btn.is-cuti {
+      background: var(--amber-soft);
+      border: 1.5px dashed var(--amber-cuti);
+    }
+
+    .day-btn.is-today {
+      border: 3px solid var(--green-jawa);
+      background: var(--green-soft);
+    }
+
+    .day-btn.is-selected {
+      outline: 3px solid var(--ink-main);
+      outline-offset: -3px;
+      box-shadow: 0 2px 10px rgba(21, 24, 22, 0.22);
+      z-index: 2;
+    }
+
+    .c-num {
+      font-size: var(--scale-num);
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--ink-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .day-btn.is-sunday .c-num,
+    .day-btn.is-holiday .c-num {
+      color: var(--red-libur);
+    }
+
+    .day-btn.is-cuti .c-num {
+      color: var(--amber-cuti);
+    }
+
+    .day-btn.is-saturday:not(.is-holiday):not(.is-cuti) .c-num {
+      color: var(--green-jawa);
+    }
+
+    .c-pasaran {
+      font-size: var(--scale-pasaran);
+      font-weight: 700;
+      color: var(--green-jawa);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    .c-sub {
+      font-size: var(--scale-sub);
+      font-weight: 700;
+      color: var(--ink-muted);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    .c-sub .cn-new {
+      color: var(--red-libur);
+      font-weight: 800;
+    }
+
+    .c-tag {
+      position: absolute;
+      top: 2px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .c-tag.hol { background: var(--red-libur); }
+    .c-tag.cuti { background: var(--amber-cuti); }
+    .c-tag.fest { background: var(--gold-fest); }
+
+    /* ===== Monthly Events Card ===== */
+    .events-card {
+      background: var(--surface-card);
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .events-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--ink-main);
+      border-bottom: 1.5px solid #EAE3D5;
+      padding-bottom: 7px;
+    }
+
+    .events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ev-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--surface-warm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .ev-btn.hol {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+    }
+
+    .ev-btn.cuti {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .ev-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ev-date {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--red-libur);
+    }
+
+    .ev-btn.cuti .ev-date { color: var(--amber-cuti); }
+    .ev-btn.info .ev-date { color: var(--green-jawa); }
+
+    .ev-name {
+      font-size: var(--scale-list);
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.3;
+    }
+
+    .ev-go {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .ev-empty {
+      font-size: var(--scale-list);
+      color: var(--ink-muted);
+      padding: 4px 0;
+    }
+
+    /* ===== Full-Screen Accessible Modals ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--bg-paper);
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: calc(12px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-inner {
+      max-width: 540px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-head {
+      position: sticky;
+      top: 0;
+      background: var(--bg-paper);
+      padding: 6px 0 10px;
+      border-bottom: 2px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 5;
+    }
+
+    .modal-title {
+      font-family: Georgia, 'Noto Serif', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .btn-back {
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--ink-main);
+      background: var(--ink-main);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .month-grid-picker {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pick-month-btn {
+      min-height: 62px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 2px solid var(--border-soft);
+      background: #FFFFFF;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .pick-month-btn.active {
+      border-color: var(--green-jawa);
+      background: var(--green-soft);
+    }
+
+    .pick-month-btn strong {
+      font-size: 18px;
+      color: var(--ink-main);
+    }
+
+    .pick-month-btn span {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .section-sub {
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--red-libur);
+      margin-top: 6px;
+    }
+
+    .section-sub.cuti { color: var(--amber-cuti); }
+    .section-sub.china { color: var(--gold-fest); }
+
+    .footer-note {
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-muted);
+      padding: 6px 8px 12px;
+      line-height: 1.5;
+    }
+
+    .footer-note a {
+      color: var(--green-jawa);
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: var(--ink-main);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      z-index: 200;
+      display: none;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Accessibility Bar -->
+    <header class="top-bar">
+      <div class="app-title">Kalender 2027</div>
+      <div class="top-actions">
+        <button id="btn-font" class="btn-pill" type="button" aria-label="Ubah ukuran huruf">
+          Huruf: <span id="font-label">Sedang</span>
+        </button>
+        <button id="btn-speak" class="btn-pill speak" type="button" aria-label="Bacakan tanggal yang dipilih">
+          🔊 Baca
+        </button>
+      </div>
+    </header>
+
+    <!-- Giant Selected Date / Today Hero Card -->
+    <section id="hero-card" class="hero-card" aria-live="polite">
+      <div class="hero-status">
+        <span id="hero-status-text">HARI BIASA</span>
+        <span id="hero-today-badge" class="badge-today" style="display:none;">HARI INI</span>
+      </div>
+      <div class="hero-body">
+        <div id="hero-date" class="hero-date">Jumat Pon, 1 Januari 2027</div>
+        <div class="info-rows">
+          <div class="info-item jawa">
+            <span class="info-lbl">Penanggalan Jawa</span>
+            <span id="hero-jawa" class="info-val">-</span>
+          </div>
+          <div class="info-item china">
+            <span class="info-lbl">Penanggalan China / Imlek</span>
+            <span id="hero-china" class="info-val">-</span>
+          </div>
+          <div id="hero-note-box" class="info-item" style="display:none;">
+            <span id="hero-note-lbl" class="info-lbl">Keterangan Hari</span>
+            <span id="hero-note" class="info-val">-</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Big Month Navigation Controls -->
+    <section class="nav-panel">
+      <div class="month-nav">
+        <button id="btn-prev" class="btn-nav" type="button">◀ Lalu</button>
+        <button id="btn-pick-month" class="btn-month-pick" type="button">
+          <strong id="month-title">Januari 2027 ▾</strong>
+          <span id="month-sub">Rejeb – Ruwah 1960</span>
+        </button>
+        <button id="btn-next" class="btn-nav" type="button">Depan ▶</button>
+      </div>
+      <div class="quick-row">
+        <button id="btn-today" class="btn-quick" type="button">Ke Hari Ini</button>
+        <button id="btn-all-holidays" class="btn-quick red" type="button">Semua Tanggal Merah</button>
+      </div>
+    </section>
+
+    <!-- 1-Month Calendar Grid -->
+    <section id="cal-card" class="cal-card">
+      <div class="cal-legend">
+        <span class="leg-dot"><i class="leg-swatch" style="background:var(--red-libur)"></i>Tanggal Merah</span>
+        <span class="leg-dot"><i class="leg-swatch" style="background:var(--amber-cuti)"></i>Cuti Bersama</span>
+        <span class="leg-dot"><i class="leg-swatch" style="background:var(--green-jawa)"></i>Hari Ini / Jawa</span>
+        <span class="leg-dot">J=Jawa · C=China</span>
+      </div>
+      <div class="wd-row">
+        <div class="wd-cell sun">Min</div>
+        <div class="wd-cell">Sen</div>
+        <div class="wd-cell">Sel</div>
+        <div class="wd-cell">Rab</div>
+        <div class="wd-cell">Kam</div>
+        <div class="wd-cell">Jum</div>
+        <div class="wd-cell sat">Sab</div>
+      </div>
+      <div id="days-grid" class="days-grid"></div>
+    </section>
+
+    <!-- Monthly Holidays & Important Dates -->
+    <section class="events-card">
+      <h2 id="events-title" class="events-title">Hari Penting Bulan Ini</h2>
+      <div id="events-list" class="events-list"></div>
+    </section>
+
+    <footer class="footer-note">
+      Data mencakup Des 2026 – Jan 2028 · SKB 3 Menteri RI Tahun 2027 · Jawa Kurup Asapon · Imlek Astronomis (CST UTC+8).
+      Penetapan 1 Ramadan, Idulfitri, &amp; Iduladha tetap merujuk Sidang Isbat Kemenag RI.<br />
+      <a href="cetak-hvs.html">Buka Versi Cetak 1 Lembar HVS</a>
+    </footer>
+  </div>
+
+  <!-- Modal: Pilih Bulan (14 Tombol Besar) -->
+  <div id="modal-months" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-months-title">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <h2 id="modal-months-title" class="modal-title">Pilih Bulan</h2>
+        <button id="close-months" class="btn-back" type="button">← Kembali</button>
+      </div>
+      <div id="month-grid-picker" class="month-grid-picker"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Semua Tanggal Merah 2027 -->
+  <div id="modal-holidays" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-hol-title">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <h2 id="modal-hol-title" class="modal-title">Tanggal Merah 2027</h2>
+        <button id="close-holidays" class="btn-back" type="button">← Kembali</button>
+      </div>
+      <div class="section-sub">18 Hari Libur Nasional 2027</div>
+      <div id="all-hol-list" class="events-list"></div>
+      <div class="section-sub cuti">8 Hari Cuti Bersama 2027</div>
+      <div id="all-cuti-list" class="events-list"></div>
+      <div class="section-sub china">Hari Raya Tionghoa &amp; Jawa 2027</div>
+      <div id="all-culture-list" class="events-list"></div>
+      <button id="close-holidays-bottom" class="btn-back" type="button">← Kembali ke Kalender</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    (() => {
+      // =========================================================================
+      // 1. VERIFIED DATA (DEC 2026 – JAN 2028)
+      // =========================================================================
+      const MONTH_NAMES = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      const WEEKDAY_FULL = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const WEEKDAY_NEPTU = [5, 4, 3, 7, 8, 6, 9];
+
+      const PASARAN_FULL = ['Legi', 'Pahing', 'Pon', 'Wage', 'Kliwon'];
+      const PASARAN_NEPTU = [5, 9, 7, 4, 8];
+
+      const WUKU_NAMES = [
+        'Sinta', 'Landep', 'Wukir', 'Kurantil', 'Tolu', 'Gumbreg', 'Warigalit', 'Warigagung',
+        'Julungwangi', 'Sungsang', 'Galungan', 'Kuningan', 'Langkir', 'Mandasiya', 'Julungpujut',
+        'Pahang', 'Kuruwelut', 'Marakeh', 'Tambir', 'Medangkungan', 'Maktal', 'Wuye',
+        'Manahil', 'Prangbakat', 'Bala', 'Wugu', 'Wayang', 'Kulawu', 'Dukut', 'Watugunung'
+      ];
+
+      const JAWA_MONTHS = [
+        ['Sura', 30], ['Sapar', 29], ['Mulud', 30], ['Bakda Mulud', 29],
+        ['Jumadilawal', 30], ['Jumadilakir', 29], ['Rejeb', 30], ['Ruwah', 29],
+        ['Pasa', 30], ['Sawal', 29], ['Selo', 30], ['Besar', 29]
+      ];
+
+      // Chinese Lunar Months (Astronomical New Moon CST UTC+8, USNO/HKO)
+      const CN_MONTH_STARTS = [
+        { date: '2026-11-09', m: 10, y: 2577, shio: 'Kuda Api (丙午)' },
+        { date: '2026-12-09', m: 11, y: 2577, shio: 'Kuda Api (丙午)' },
+        { date: '2027-01-08', m: 12, y: 2577, shio: 'Kuda Api (丙午)' },
+        { date: '2027-02-06', m: 1,  y: 2578, shio: 'Kambing Api (丁未)' },
+        { date: '2027-03-08', m: 2,  y: 2578, shio: 'Kambing Api (丁未)' },
+        { date: '2027-04-07', m: 3,  y: 2578, shio: 'Kambing Api (丁未)' },
+        { date: '2027-05-06', m: 4,  y: 2578, shio: 'Kambing Api (丁未)' },
+        { date: '2027-06-05', m: 5,  y: 2578, shio: 'Kambing Api (丁未)' },
+        { date: '2027-07-04', m: 6,  y: 2578, shio: 'Kambing Api (丁未)' },
+        { date: '2027-08-02', m: 7,  y: 2578, shio: 'Kambing Api (丁未)' },
+        { date: '2027-09-01', m: 8,  y: 2578, shio: 'Kambing Api (丁未)' },
+        { date: '2027-09-30', m: 9,  y: 2578, shio: 'Kambing Api (丁未)' },
+        { date: '2027-10-29', m: 10, y: 2578, shio: 'Kambing Api (丁未)' },
+        { date: '2027-11-28', m: 11, y: 2578, shio: 'Kambing Api (丁未)' },
+        { date: '2027-12-28', m: 12, y: 2578, shio: 'Kambing Api (丁未)' },
+        { date: '2028-01-26', m: 1,  y: 2579, shio: 'Monyet Tanah (戊申)' },
+        { date: '2028-02-25', m: 2,  y: 2579, shio: 'Monyet Tanah (戊申)' }
+      ];
+
+      // Verified SKB 3 Menteri Holidays (Dec 2026 + 2027 + 1 Jan 2028)
+      const HOLIDAYS = [
+        { date: '2026-12-25', name: 'Hari Raya Natal (Kelahiran Yesus Kristus)' },
+        { date: '2027-01-01', name: 'Tahun Baru 2027 Masehi' },
+        { date: '2027-01-05', name: 'Isra Mikraj Nabi Muhammad SAW 1448 H' },
+        { date: '2027-02-06', name: 'Tahun Baru Imlek 2578 Kongzili' },
+        { date: '2027-03-08', name: 'Hari Suci Nyepi (Tahun Baru Saka 1949)' },
+        { date: '2027-03-10', name: 'Hari Raya Idulfitri 1448 H (Hari Pertama)' },
+        { date: '2027-03-11', name: 'Hari Raya Idulfitri 1448 H (Hari Kedua)' },
+        { date: '2027-03-26', name: 'Wafat Yesus Kristus' },
+        { date: '2027-03-28', name: 'Kebangkitan Yesus Kristus (Paskah)' },
+        { date: '2027-05-01', name: 'Hari Buruh Internasional' },
+        { date: '2027-05-06', name: 'Kenaikan Yesus Kristus' },
+        { date: '2027-05-17', name: 'Hari Raya Iduladha 1448 H' },
+        { date: '2027-05-20', name: 'Hari Raya Waisak 2571 BE' },
+        { date: '2027-06-01', name: 'Hari Lahir Pancasila' },
+        { date: '2027-06-06', name: 'Tahun Baru Islam 1449 H (1 Muharam / 1 Sura 1961)' },
+        { date: '2027-08-15', name: 'Maulid Nabi Muhammad SAW 1449 H' },
+        { date: '2027-08-17', name: 'Hari Proklamasi Kemerdekaan RI' },
+        { date: '2027-12-25', name: 'Kelahiran Yesus Kristus (Natal)' },
+        { date: '2027-12-26', name: 'Isra Mikraj Nabi Muhammad SAW 1449 H' },
+        { date: '2028-01-01', name: 'Tahun Baru 2028 Masehi (SKB 2028 menyusul)' }
+      ];
+
+      const CUTI = [
+        { date: '2026-12-24', name: 'Cuti Bersama Hari Raya Natal' },
+        { date: '2027-02-05', name: 'Cuti Bersama Tahun Baru Imlek 2578' },
+        { date: '2027-03-09', name: 'Cuti Bersama Idulfitri 1448 H' },
+        { date: '2027-03-12', name: 'Cuti Bersama Idulfitri 1448 H' },
+        { date: '2027-03-15', name: 'Cuti Bersama Idulfitri 1448 H' },
+        { date: '2027-03-25', name: 'Cuti Bersama Wafat Yesus Kristus' },
+        { date: '2027-05-18', name: 'Cuti Bersama Iduladha 1448 H' },
+        { date: '2027-05-19', name: 'Cuti Bersama Hari Raya Waisak 2571 BE' },
+        { date: '2027-12-24', name: 'Cuti Bersama Natal' }
+      ];
+
+      const CULTURAL_EVENTS = [
+        { date: '2027-02-04', name: 'Lichun (Awal Musim Semi)' },
+        { date: '2027-02-06', name: 'Tahun Baru Imlek 2578 · Shio Kambing Api' },
+        { date: '2027-02-20', name: 'Cap Go Meh (Bulan 1 Tgl 15)' },
+        { date: '2027-04-05', name: 'Ceng Beng / Qingming (Ziarah Leluhur)' },
+        { date: '2027-06-06', name: '1 Sura 1961 Wawu (Tahun Baru Jawa)' },
+        { date: '2027-06-09', name: 'Peh Cun / Festival Perahu Naga (Bulan 5 Tgl 5)' },
+        { date: '2027-08-08', name: 'Qixi (Bulan 7 Tgl 7)' },
+        { date: '2027-08-16', name: 'Cioko / Zhongyuan (Bulan 7 Tgl 15)' },
+        { date: '2027-09-15', name: 'Festival Kue Bulan / Zhongqiu (Bulan 8 Tgl 15)' },
+        { date: '2027-10-08', name: 'Chongyang (Bulan 9 Tgl 9)' },
+        { date: '2027-12-22', name: 'Dongzhi / Sembahyang Ronde' },
+        { date: '2028-01-26', name: 'Tahun Baru Imlek 2579 · Shio Monyet Tanah' }
+      ];
+
+      // Navigable months: Dec 2026 (idx 0) -> Jan..Dec 2027 (idx 1..12) -> Jan 2028 (idx 13)
+      const MONTHS_RANGE = [
+        { y: 2026, m: 11 },
+        ...Array.from({ length: 12 }, (_, m) => ({ y: 2027, m })),
+        { y: 2028, m: 0 }
+      ];
+
+      // =========================================================================
+      // 2. PRECOMPUTE MAPS
+      // =========================================================================
+      function toISO(y, mZero, d) {
+        return `${y}-${String(mZero + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      }
+
+      function addDaysUTC(iso, n) {
+        const [y, m, d] = iso.split('-').map(Number);
+        return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+      }
+
+      function formatIndoDate(iso) {
+        const [y, m, d] = iso.split('-').map(Number);
+        return `${d} ${MONTH_NAMES[m - 1]} ${y}`;
+      }
+
+      const jawaMap = new Map();
+      {
+        let cur = '2026-06-17';
+        let pIdx = 4; // Kliwon
+        for (const jy of [{ num: 1960, name: 'Be' }, { num: 1961, name: 'Wawu' }]) {
+          for (const [mName, mLen] of JAWA_MONTHS) {
+            for (let d = 1; d <= mLen; d++) {
+              jawaMap.set(cur, {
+                day: d,
+                month: mName,
+                yearNum: jy.num,
+                yearName: jy.name,
+                pasaran: PASARAN_FULL[pIdx],
+                pasaranNeptu: PASARAN_NEPTU[pIdx]
+              });
+              cur = addDaysUTC(cur, 1);
+              pIdx = (pIdx + 1) % 5;
+            }
+          }
+        }
+      }
+
+      const chinaMap = new Map();
+      for (let i = 0; i < CN_MONTH_STARTS.length - 1; i++) {
+        const curM = CN_MONTH_STARTS[i];
+        const nextDate = CN_MONTH_STARTS[i + 1].date;
+        let cur = curM.date;
+        let day = 1;
+        while (cur < nextDate) {
+          chinaMap.set(cur, {
+            day,
+            monthNum: curM.m,
+            yearNum: curM.y,
+            shio: curM.shio
+          });
+          cur = addDaysUTC(cur, 1);
+          day++;
+        }
+      }
+
+      const holMap = new Map(HOLIDAYS.map((h) => [h.date, h]));
+      const cutiMap = new Map(CUTI.map((c) => [c.date, c]));
+      const cultMap = new Map(CULTURAL_EVENTS.map((e) => [e.date, e]));
+
+      function getWuku(iso) {
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = Date.UTC(y, m - 1, d);
+        const anchor = Date.UTC(2026, 11, 27);
+        const weekOffset = Math.floor(Math.round((dt - anchor) / 86400000) / 7);
+        return WUKU_NAMES[((8 + weekOffset) % 30 + 30) % 30];
+      }
+
+      function getLocalTodayISO() {
+        const now = new Date();
+        return toISO(now.getFullYear(), now.getMonth(), now.getDate());
+      }
+
+      // =========================================================================
+      // 3. STATE & RENDERING
+      // =========================================================================
+      const realTodayISO = getLocalTodayISO();
+      let activeMonthIdx = 1; // Default Jan 2027
+      let selectedISO = '2027-01-01';
+
+      // If current real date is inside Dec 2026 - Jan 2028, open directly on today!
+      if (realTodayISO >= '2026-12-01' && realTodayISO <= '2028-01-31') {
+        const [ry, rm] = realTodayISO.split('-').map(Number);
+        const idx = MONTHS_RANGE.findIndex((item) => item.y === ry && item.m === rm - 1);
+        if (idx !== -1) {
+          activeMonthIdx = idx;
+          selectedISO = realTodayISO;
+        }
+      }
+
+      const heroCard = document.getElementById('hero-card');
+      const heroStatusText = document.getElementById('hero-status-text');
+      const heroTodayBadge = document.getElementById('hero-today-badge');
+      const heroDateEl = document.getElementById('hero-date');
+      const heroJawaEl = document.getElementById('hero-jawa');
+      const heroChinaEl = document.getElementById('hero-china');
+      const heroNoteBox = document.getElementById('hero-note-box');
+      const heroNoteLbl = document.getElementById('hero-note-lbl');
+      const heroNoteEl = document.getElementById('hero-note');
+
+      const monthTitleEl = document.getElementById('month-title');
+      const monthSubEl = document.getElementById('month-sub');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const daysGrid = document.getElementById('days-grid');
+      const eventsTitle = document.getElementById('events-title');
+      const eventsList = document.getElementById('events-list');
+
+      function updateHero() {
+        const [y, m, d] = selectedISO.split('-').map(Number);
+        const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+        const j = jawaMap.get(selectedISO);
+        const c = chinaMap.get(selectedISO);
+        const hol = holMap.get(selectedISO);
+        const cuti = cutiMap.get(selectedISO);
+        const cult = cultMap.get(selectedISO);
+        const wuku = getWuku(selectedISO);
+        const neptu = WEEKDAY_NEPTU[dow] + j.pasaranNeptu;
+
+        heroCard.className = 'hero-card';
+        if (hol) {
+          heroCard.classList.add('is-holiday');
+          heroStatusText.textContent = 'TANGGAL MERAH · LIBUR NASIONAL';
+        } else if (cuti) {
+          heroCard.classList.add('is-cuti');
+          heroStatusText.textContent = 'CUTI BERSAMA';
+        } else if (dow === 0) {
+          heroCard.classList.add('is-sunday');
+          heroStatusText.textContent = 'HARI MINGGU (AKHIR PEKAN)';
+        } else {
+          heroStatusText.textContent = 'HARI BIASA';
+        }
+
+        heroTodayBadge.style.display = selectedISO === realTodayISO ? 'inline-block' : 'none';
+        heroDateEl.textContent = `${WEEKDAY_FULL[dow]} ${j.pasaran}, ${d} ${MONTH_NAMES[m - 1]} ${y}`;
+        heroJawaEl.textContent = `${j.day} ${j.month} ${j.yearNum} (${j.yearName}) · Wuku ${wuku} (Neptu ${neptu})`;
+        heroChinaEl.textContent = `Bulan ${c.monthNum} Tgl ${c.day} · Tahun ${c.yearNum} (${c.shio})`;
+
+        const notes = [];
+        if (hol) notes.push(hol.name);
+        if (cuti) notes.push(cuti.name);
+        if (cult && (!hol || !hol.name.includes('Imlek') && !hol.name.includes('Sura'))) {
+          notes.push(cult.name);
+        }
+
+        if (notes.length > 0) {
+          heroNoteBox.style.display = 'flex';
+          heroNoteBox.className = 'info-item ' + (hol ? 'note-holiday' : cuti ? 'note-cuti' : '');
+          heroNoteLbl.textContent = hol ? 'Libur Nasional' : cuti ? 'Cuti Bersama' : 'Hari Penting';
+          heroNoteEl.textContent = notes.join(' · ');
+        } else {
+          heroNoteBox.style.display = 'none';
+        }
+      }
+
+      function renderMonth() {
+        const { y, m } = MONTHS_RANGE[activeMonthIdx];
+        monthTitleEl.textContent = `${MONTH_NAMES[m]} ${y} ▾`;
+        btnPrev.disabled = activeMonthIdx === 0;
+        btnNext.disabled = activeMonthIdx === MONTHS_RANGE.length - 1;
+
+        const firstDow = new Date(Date.UTC(y, m, 1)).getUTCDay();
+        const daysInMonth = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+
+        // Month Jawa subtitle
+        const jFirst = jawaMap.get(toISO(y, m, 1));
+        const jLast = jawaMap.get(toISO(y, m, daysInMonth));
+        const jSpan = jFirst.month === jLast.month
+          ? `${jFirst.month} ${jLast.yearNum}`
+          : `${jFirst.month} – ${jLast.month} ${jLast.yearNum}`;
+        monthSubEl.textContent = jSpan;
+
+        daysGrid.innerHTML = '';
+        const totalSlots = Math.ceil((firstDow + daysInMonth) / 7) * 7;
+
+        for (let slot = 0; slot < totalSlots; slot++) {
+          const dayNum = slot - firstDow + 1;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+
+          if (dayNum < 1 || dayNum > daysInMonth) {
+            btn.className = 'day-btn empty';
+            btn.tabIndex = -1;
+            btn.setAttribute('aria-hidden', 'true');
+            daysGrid.appendChild(btn);
+            continue;
+          }
+
+          const iso = toISO(y, m, dayNum);
+          const dow = slot % 7;
+          const j = jawaMap.get(iso);
+          const c = chinaMap.get(iso);
+          const hol = holMap.get(iso);
+          const cuti = cutiMap.get(iso);
+          const cult = cultMap.get(iso);
+
+          let cls = 'day-btn';
+          if (dow === 0) cls += ' is-sunday';
+          if (dow === 6) cls += ' is-saturday';
+          if (hol) cls += ' is-holiday';
+          else if (cuti) cls += ' is-cuti';
+          if (iso === realTodayISO) cls += ' is-today';
+          if (iso === selectedISO) cls += ' is-selected';
+          btn.className = cls;
+
+          let dotHtml = '';
+          if (hol) dotHtml = '<span class="c-tag hol"></span>';
+          else if (cuti) dotHtml = '<span class="c-tag cuti"></span>';
+          else if (cult) dotHtml = '<span class="c-tag fest"></span>';
+
+          const chinaStr = c.day === 1
+            ? `<span class="cn-new">${c.monthNum}/1</span>`
+            : `C${c.day}`;
+
+          btn.innerHTML = `
+            ${dotHtml}
+            <span class="c-num">${dayNum}</span>
+            <span class="c-pasaran">${j.pasaran}</span>
+            <span class="c-sub">J${j.day}·${chinaStr}</span>
+          `;
+
+          btn.setAttribute(
+            'aria-label',
+            `${WEEKDAY_FULL[dow]} ${j.pasaran}, ${dayNum} ${MONTH_NAMES[m]} ${y}, ${j.day} ${j.month}, Bulan ${c.monthNum} tanggal ${c.day}${hol ? ', ' + hol.name : ''}`
+          );
+
+          btn.addEventListener('click', () => {
+            selectedISO = iso;
+            updateHero();
+            renderMonth();
+          });
+
+          daysGrid.appendChild(btn);
+        }
+
+        renderMonthlyEvents(y, m, daysInMonth);
+      }
+
+      function renderMonthlyEvents(y, m, daysInMonth) {
+        eventsTitle.textContent = `Tanggal Merah & Hari Penting — ${MONTH_NAMES[m]} ${y}`;
+        const items = [];
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = toISO(y, m, d);
+          const dow = new Date(Date.UTC(y, m, d)).getUTCDay();
+          const j = jawaMap.get(iso);
+          const hol = holMap.get(iso);
+          const cuti = cutiMap.get(iso);
+          const cult = cultMap.get(iso);
+
+          if (hol) {
+            items.push({ iso, type: 'hol', dateLabel: `${WEEKDAY_FULL[dow]} ${j.pasaran}, ${d} ${MONTH_NAMES[m]}`, name: `Libur Nasional: ${hol.name}` });
+          }
+          if (cuti) {
+            items.push({ iso, type: 'cuti', dateLabel: `${WEEKDAY_FULL[dow]} ${j.pasaran}, ${d} ${MONTH_NAMES[m]}`, name: cuti.name });
+          }
+          if (cult && (!hol || (!hol.name.includes('Imlek') && !hol.name.includes('Sura')))) {
+            items.push({ iso, type: 'info', dateLabel: `${WEEKDAY_FULL[dow]} ${j.pasaran}, ${d} ${MONTH_NAMES[m]}`, name: cult.name });
+          }
+        }
+
+        eventsList.innerHTML = '';
+        if (items.length === 0) {
+          eventsList.innerHTML = '<div class="ev-empty">Tidak ada tanggal merah libur nasional atau cuti bersama pada bulan ini (kecuali hari Minggu).</div>';
+          return;
+        }
+
+        items.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `ev-btn ${item.type}`;
+          btn.innerHTML = `
+            <div class="ev-left">
+              <span class="ev-date">${item.dateLabel}</span>
+              <span class="ev-name">${item.name}</span>
+            </div>
+            <span class="ev-go">Lihat ▸</span>
+          `;
+          btn.addEventListener('click', () => {
+            selectedISO = item.iso;
+            updateHero();
+            renderMonth();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+          eventsList.appendChild(btn);
+        });
+      }
+
+      // =========================================================================
+      // 4. NAVIGATION, ACCESSIBILITY, TTS & MODALS
+      // =========================================================================
+      function goMonth(idx) {
+        activeMonthIdx = Math.max(0, Math.min(MONTHS_RANGE.length - 1, idx));
+        const { y, m } = MONTHS_RANGE[activeMonthIdx];
+        const [sy, sm] = selectedISO.split('-').map(Number);
+        if (sy !== y || sm !== m + 1) {
+          selectedISO = (realTodayISO.startsWith(`${y}-${String(m + 1).padStart(2, '0')}`))
+            ? realTodayISO
+            : toISO(y, m, 1);
+        }
+        updateHero();
+        renderMonth();
+      }
+
+      btnPrev.addEventListener('click', () => goMonth(activeMonthIdx - 1));
+      btnNext.addEventListener('click', () => goMonth(activeMonthIdx + 1));
+
+      document.getElementById('btn-today').addEventListener('click', () => {
+        if (realTodayISO >= '2026-12-01' && realTodayISO <= '2028-01-31') {
+          const [ry, rm] = realTodayISO.split('-').map(Number);
+          const idx = MONTHS_RANGE.findIndex((item) => item.y === ry && item.m === rm - 1);
+          activeMonthIdx = idx;
+          selectedISO = realTodayISO;
+          showToast('Kembali ke hari ini: ' + formatIndoDate(realTodayISO));
+        } else {
+          activeMonthIdx = 1;
+          selectedISO = '2027-01-01';
+          showToast('Menampilkan awal tahun 2027');
+        }
+        updateHero();
+        renderMonth();
+      });
+
+      // Swipe support on calendar grid
+      let touchX = 0;
+      let touchY = 0;
+      const calCard = document.getElementById('cal-card');
+      calCard.addEventListener('touchstart', (e) => {
+        touchX = e.changedTouches[0].clientX;
+        touchY = e.changedTouches[0].clientY;
+      }, { passive: true });
+      calCard.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - touchX;
+        const dy = e.changedTouches[0].clientY - touchY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0 && activeMonthIdx < MONTHS_RANGE.length - 1) goMonth(activeMonthIdx + 1);
+          else if (dx > 0 && activeMonthIdx > 0) goMonth(activeMonthIdx - 1);
+        }
+      }, { passive: true });
+
+      // Font size toggle (persisted)
+      const FONT_MODES = [
+        { cls: '', label: 'Sedang' },
+        { cls: 'font-besar', label: 'Besar' },
+        { cls: 'font-ekstra', label: 'Sangat Besar' }
+      ];
+      let fontIdx = Number(localStorage.getItem('kalender_font_idx') || 1); // Default Besar for elderly!
+      if (fontIdx < 0 || fontIdx >= FONT_MODES.length) fontIdx = 1;
+
+      function applyFontMode() {
+        document.body.classList.remove('font-besar', 'font-ekstra');
+        if (FONT_MODES[fontIdx].cls) document.body.classList.add(FONT_MODES[fontIdx].cls);
+        document.getElementById('font-label').textContent = FONT_MODES[fontIdx].label;
+        localStorage.setItem('kalender_font_idx', String(fontIdx));
+      }
+      document.getElementById('btn-font').addEventListener('click', () => {
+        fontIdx = (fontIdx + 1) % FONT_MODES.length;
+        applyFontMode();
+        showToast('Ukuran huruf: ' + FONT_MODES[fontIdx].label);
+      });
+      applyFontMode();
+
+      // Voice Reader (Indonesian TTS)
+      document.getElementById('btn-speak').addEventListener('click', () => {
+        if (!('speechSynthesis' in window)) {
+          showToast('Fitur suara tidak didukung di perangkat ini.');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const [y, m, d] = selectedISO.split('-').map(Number);
+        const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+        const j = jawaMap.get(selectedISO);
+        const c = chinaMap.get(selectedISO);
+        const hol = holMap.get(selectedISO);
+        const cuti = cutiMap.get(selectedISO);
+
+        let text = `Hari ${WEEKDAY_FULL[dow]} ${j.pasaran}, tanggal ${d} ${MONTH_NAMES[m - 1]} ${y}. `;
+        text += `Hitungan Jawa: tanggal ${j.day} ${j.month} tahun ${j.yearNum}. `;
+        text += `Hitungan China: bulan ${c.monthNum} tanggal ${c.day}. `;
+        if (hol) text += `Tanggal merah, libur nasional: ${hol.name}.`;
+        else if (cuti) text += `Hari cuti bersama: ${cuti.name}.`;
+
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'id-ID';
+        utter.rate = 0.88;
+        window.speechSynthesis.speak(utter);
+        showToast('Membacakan tanggal...');
+      });
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      // Modal: Month Picker
+      const modalMonths = document.getElementById('modal-months');
+      const monthPickerGrid = document.getElementById('month-grid-picker');
+      function openMonthsModal() {
+        monthPickerGrid.innerHTML = '';
+        MONTHS_RANGE.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pick-month-btn' + (idx === activeMonthIdx ? ' active' : '');
+          const daysInM = new Date(Date.UTC(item.y, item.m + 1, 0)).getUTCDate();
+          let holCount = 0;
+          for (let d = 1; d <= daysInM; d++) {
+            const iso = toISO(item.y, item.m, d);
+            if (holMap.has(iso) || cutiMap.has(iso)) holCount++;
+          }
+          btn.innerHTML = `
+            <strong>${MONTH_NAMES[item.m]} ${item.y}</strong>
+            <span>${holCount > 0 ? `${holCount} hari libur / cuti` : 'Hari Minggu saja'}</span>
+          `;
+          btn.addEventListener('click', () => {
+            modalMonths.classList.remove('open');
+            goMonth(idx);
+          });
+          monthPickerGrid.appendChild(btn);
+        });
+        modalMonths.classList.add('open');
+      }
+      document.getElementById('btn-pick-month').addEventListener('click', openMonthsModal);
+      document.getElementById('close-months').addEventListener('click', () => modalMonths.classList.remove('open'));
+
+      // Modal: All 2027 Holidays
+      const modalHolidays = document.getElementById('modal-holidays');
+      function jumpToDate(iso) {
+        const [y, m] = iso.split('-').map(Number);
+        const idx = MONTHS_RANGE.findIndex((item) => item.y === y && item.m === m - 1);
+        if (idx !== -1) {
+          activeMonthIdx = idx;
+          selectedISO = iso;
+          modalHolidays.classList.remove('open');
+          updateHero();
+          renderMonth();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function populateAllHolidays() {
+        const holList = document.getElementById('all-hol-list');
+        const cutiList = document.getElementById('all-cuti-list');
+        const cultList = document.getElementById('all-culture-list');
+        holList.innerHTML = '';
+        cutiList.innerHTML = '';
+        cultList.innerHTML = '';
+
+        const makeRow = (iso, name, type) => {
+          const [y, m, d] = iso.split('-').map(Number);
+          const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+          const j = jawaMap.get(iso);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `ev-btn ${type}`;
+          btn.innerHTML = `
+            <div class="ev-left">
+              <span class="ev-date">${WEEKDAY_FULL[dow]} ${j.pasaran}, ${d} ${MONTH_NAMES[m - 1]} ${y}</span>
+              <span class="ev-name">${name}</span>
+            </div>
+            <span class="ev-go">Buka ▸</span>
+          `;
+          btn.addEventListener('click', () => jumpToDate(iso));
+          return btn;
+        };
+
+        HOLIDAYS.filter((h) => h.date.startsWith('2027-')).forEach((h) => holList.appendChild(makeRow(h.date, h.name, 'hol')));
+        CUTI.filter((c) => c.date.startsWith('2027-')).forEach((c) => cutiList.appendChild(makeRow(c.date, c.name, 'cuti')));
+        CULTURAL_EVENTS.filter((e) => e.date.startsWith('2027-')).forEach((e) => cultList.appendChild(makeRow(e.date, e.name, 'info')));
+      }
+
+      document.getElementById('btn-all-holidays').addEventListener('click', () => {
+        populateAllHolidays();
+        modalHolidays.classList.add('open');
+      });
+      document.getElementById('close-holidays').addEventListener('click', () => modalHolidays.classList.remove('open'));
+      document.getElementById('close-holidays-bottom').addEventListener('click', () => modalHolidays.classList.remove('open'));
+
+      // Register Service Worker for offline PWA support
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      }
+
+      updateHero();
+      renderMonth();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalender 2027 — Masehi · Jawa · Tionghoa (1 Lembar HVS)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style id="dynamic-page-style">
+    @page {
+      size: 210mm 297mm;
+      margin: 0;
+    }
+  </style>
+  <style>
+    :root {
+      /* Storybook Editorial Atlas — Print-First House Tokens */
+      --paper-cream: #FBF9F4;
+      --paper-warm: #F5F1E6;
+      --paper-desk: #E9E1CE;
+      --paper-hvs: #FFFFFF;
+      --sheet-bg: var(--paper-cream);
+
+      --ink-charcoal: #1B1E1C;
+      --ink-umber: #4C524E;
+      --ink-stone: #717873;
+      --ink-taupe: #8E8272;
+
+      --accent-vermilion: #B3432B;
+      --accent-vermilion-soft: #FDF2EF;
+      --accent-cuti: #9A5518;
+      --accent-cuti-soft: #FCF6EC;
+      --accent-forest: #244235;
+      --accent-forest-soft: #EFF5F1;
+      --accent-gold: #B68928;
+      --accent-gold-line: #D4AF67;
+      --rule-warm: #DFD5C2;
+      --rule-subtle: #ECE5D6;
+
+      --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
+
+      /* Dynamic sheet geometry (default A4 Portrait) */
+      --sheet-w: 210mm;
+      --sheet-h: 297mm;
+      --sheet-pad-y: 7mm;
+      --sheet-pad-x: 8mm;
+      --grid-cols: 3;
+      --grid-rows: 4;
+      --col-gap: 3.8mm;
+      --row-gap: 2.6mm;
+      --cell-h: 6.75mm;
+      --date-size: 8.6pt;
+      --sub-size: 4.5pt;
+      --month-title-size: 12pt;
+      --month-meta-size: 4.7pt;
+      --footer-size: 5.2pt;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: var(--paper-desk);
+      color: var(--ink-charcoal);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ===== Screen-Only Studio Print Controls ===== */
+    .studio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245, 241, 230, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule-warm);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-sans);
+    }
+
+    .studio-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .studio-brand strong {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--ink-charcoal);
+      letter-spacing: -0.01em;
+    }
+
+    .studio-brand span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-stone);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .studio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--ink-umber);
+    }
+
+    .ctrl-group label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-stone);
+    }
+
+    .ctrl-group select {
+      appearance: none;
+      background: #FFFFFF;
+      border: 1px solid #CBBFA9;
+      border-radius: 4px;
+      padding: 5px 24px 5px 9px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-charcoal);
+      cursor: pointer;
+      background-image: linear-gradient(45deg, transparent 50%, var(--ink-umber) 50%),
+                        linear-gradient(135deg, var(--ink-umber) 50%, transparent 50%);
+      background-position: calc(100% - 12px) 52%, calc(100% - 7px) 52%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+
+    .btn-print {
+      background: var(--accent-vermilion);
+      color: #FBF9F4;
+      border: none;
+      border-radius: 4px;
+      padding: 7px 14px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background: #98341F;
+    }
+
+    .stage {
+      padding: 20px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .screen-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-umber);
+      text-align: center;
+    }
+
+    /* ===== The Physical HVS Sheet ===== */
+    .sheet {
+      width: var(--sheet-w);
+      height: var(--sheet-h);
+      padding: var(--sheet-pad-y) var(--sheet-pad-x);
+      background: var(--sheet-bg);
+      box-shadow: 0 18px 46px rgba(34, 26, 20, 0.16), 0 2px 6px rgba(34, 26, 20, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .sheet.theme-hvs {
+      --sheet-bg: var(--paper-hvs);
+      --rule-warm: #D9D2C5;
+      --rule-subtle: #EAE5DC;
+    }
+
+    .sheet.theme-cream {
+      --sheet-bg: var(--paper-warm);
+    }
+
+    /* Size & Orientation Variants */
+    .sheet.fmt-f4-portrait {
+      --sheet-w: 215mm;
+      --sheet-h: 330mm;
+      --sheet-pad-y: 8mm;
+      --sheet-pad-x: 8.5mm;
+      --col-gap: 4mm;
+      --row-gap: 3.4mm;
+      --cell-h: 7.75mm;
+      --date-size: 9.2pt;
+      --sub-size: 4.85pt;
+      --month-title-size: 13pt;
+      --month-meta-size: 5pt;
+      --footer-size: 5.5pt;
+    }
+
+    .sheet.fmt-a4-landscape {
+      --sheet-w: 297mm;
+      --sheet-h: 210mm;
+      --sheet-pad-y: 5.5mm;
+      --sheet-pad-x: 7.5mm;
+      --grid-cols: 4;
+      --grid-rows: 3;
+      --col-gap: 3.5mm;
+      --row-gap: 2.2mm;
+      --cell-h: 5.9mm;
+      --date-size: 8.1pt;
+      --sub-size: 4.25pt;
+      --month-title-size: 11.2pt;
+      --month-meta-size: 4.4pt;
+      --footer-size: 4.9pt;
+    }
+
+    .sheet.fmt-f4-landscape {
+      --sheet-w: 330mm;
+      --sheet-h: 215mm;
+      --sheet-pad-y: 6mm;
+      --sheet-pad-x: 8mm;
+      --grid-cols: 4;
+      --grid-rows: 3;
+      --col-gap: 4mm;
+      --row-gap: 2.4mm;
+      --cell-h: 6.1mm;
+      --date-size: 8.5pt;
+      --sub-size: 4.5pt;
+      --month-title-size: 11.8pt;
+      --month-meta-size: 4.7pt;
+      --footer-size: 5.1pt;
+    }
+
+    /* ===== Top Masthead ===== */
+    .masthead {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-bottom: 2.2mm;
+      border-bottom: 1.4pt solid var(--ink-charcoal);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .masthead::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2.2pt;
+      border-bottom: 0.6pt solid var(--accent-gold-line);
+    }
+
+    .mast-left {
+      display: flex;
+      align-items: baseline;
+      gap: 2.2mm;
+      min-width: 0;
+    }
+
+    .mast-year {
+      font-family: var(--font-display);
+      font-size: 25.5pt;
+      line-height: 0.85;
+      color: var(--ink-charcoal);
+      letter-spacing: -0.02em;
+    }
+
+    .sheet.fmt-a4-landscape .mast-year,
+    .sheet.fmt-f4-landscape .mast-year {
+      font-size: 22pt;
+    }
+
+    .mast-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5mm;
+    }
+
+    .mast-kicker {
+      font-family: var(--font-mono);
+      font-size: 5.3pt;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--accent-vermilion);
+    }
+
+    .mast-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 7.3pt;
+      color: var(--ink-umber);
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .mast-ledger {
+      display: flex;
+      align-items: stretch;
+      border-left: 0.6pt solid var(--rule-warm);
+      flex-shrink: 0;
+    }
+
+    .ledger-chip {
+      padding: 0.4mm 2mm;
+      border-right: 0.6pt solid var(--rule-warm);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.3mm;
+    }
+
+    .ledger-chip:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .ledger-chip .lc-label {
+      font-family: var(--font-mono);
+      font-size: 4.3pt;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-stone);
+    }
+
+    .ledger-chip .lc-val {
+      font-family: var(--font-sans);
+      font-size: 6pt;
+      font-weight: 700;
+      color: var(--ink-charcoal);
+      white-space: nowrap;
+    }
+
+    .ledger-chip .lc-val.jawa { color: var(--accent-forest); }
+    .ledger-chip .lc-val.china {
+      color: var(--accent-vermilion);
+      font-family: var(--font-sans), 'Microsoft YaHei', sans-serif;
+    }
+
+    .ledger-chip .lc-note {
+      font-family: var(--font-mono);
+      font-size: 4.15pt;
+      color: var(--ink-umber);
+      white-space: nowrap;
+    }
+
+    /* ===== 12-Month Grid ===== */
+    .months-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+      grid-template-rows: repeat(var(--grid-rows), auto);
+      column-gap: var(--col-gap);
+      row-gap: var(--row-gap);
+      margin: 2.2mm 0 1.8mm;
+      flex: 1 1 auto;
+      align-content: space-between;
+    }
+
+    .month-block {
+      display: flex;
+      flex-direction: column;
+      border-top: 1pt solid var(--ink-charcoal);
+      padding-top: 1mm;
+    }
+
+    .month-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-bottom: 0.9mm;
+      border-bottom: 0.5pt solid var(--rule-warm);
+      gap: 1.2mm;
+    }
+
+    .month-name-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 1.2mm;
+      min-width: 0;
+    }
+
+    .month-idx {
+      font-family: var(--font-mono);
+      font-size: 5.3pt;
+      font-weight: 600;
+      color: var(--ink-taupe);
+      letter-spacing: 0.04em;
+    }
+
+    .month-name {
+      font-family: var(--font-display);
+      font-size: var(--month-title-size);
+      font-weight: 400;
+      line-height: 0.95;
+      color: var(--ink-charcoal);
+    }
+
+    .month-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      line-height: 1.15;
+      min-width: 0;
+    }
+
+    .meta-jawa {
+      font-family: var(--font-mono);
+      font-size: var(--month-meta-size);
+      font-weight: 600;
+      color: var(--accent-forest);
+      white-space: nowrap;
+    }
+
+    .meta-china {
+      font-family: var(--font-mono);
+      font-size: var(--month-meta-size);
+      font-weight: 500;
+      color: var(--ink-stone);
+      white-space: nowrap;
+    }
+
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      padding: 0.7mm 0 0.5mm;
+      border-bottom: 0.5pt solid var(--rule-subtle);
+    }
+
+    .wd {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 4.5pt;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--ink-umber);
+    }
+
+    .wd.sun { color: var(--accent-vermilion); }
+    .wd.sat { color: var(--accent-forest); }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+
+    .day-cell {
+      height: var(--cell-h);
+      border-bottom: 0.4pt solid var(--rule-subtle);
+      border-right: 0.4pt solid var(--rule-subtle);
+      padding: 0.4mm 0.34mm 0.32mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .day-cell:nth-child(7n) {
+      border-right: none;
+    }
+
+    .day-cell:nth-last-child(-n+7) {
+      border-bottom: none;
+    }
+
+    .day-cell.empty {
+      cursor: default;
+      background: transparent;
+    }
+
+    .day-cell:not(.empty):hover {
+      background: rgba(212, 175, 103, 0.16);
+    }
+
+    /* Holiday & Weekend Styling */
+    .day-cell.is-holiday {
+      background: var(--accent-vermilion-soft);
+    }
+
+    .day-cell.is-cuti {
+      background: var(--accent-cuti-soft);
+    }
+
+    .day-cell.is-sunday:not(.is-holiday):not(.is-cuti) {
+      background: rgba(179, 67, 43, 0.03);
+    }
+
+    .day-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      line-height: 1;
+    }
+
+    .d-num {
+      font-family: var(--font-sans);
+      font-size: var(--date-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 0.95;
+      color: var(--ink-charcoal);
+      letter-spacing: -0.03em;
+    }
+
+    .day-cell.is-sunday .d-num,
+    .day-cell.is-holiday .d-num {
+      color: var(--accent-vermilion);
+    }
+
+    .day-cell.is-cuti .d-num {
+      color: var(--accent-cuti);
+    }
+
+    .day-cell.is-saturday:not(.is-holiday):not(.is-cuti) .d-num {
+      color: var(--accent-forest);
+    }
+
+    .d-badge {
+      font-family: var(--font-mono);
+      font-size: 3.7pt;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      padding: 0.25mm 0.45mm;
+      border-radius: 1.5pt;
+    }
+
+    .d-badge.hol {
+      background: var(--accent-vermilion);
+      color: #FFFFFF;
+    }
+
+    .d-badge.cuti {
+      border: 0.5pt solid var(--accent-cuti);
+      color: var(--accent-cuti);
+      background: #FFFFFF;
+    }
+
+    .d-badge.cn-fest {
+      color: var(--accent-gold);
+      padding: 0;
+      font-size: 4.5pt;
+    }
+
+    .day-bot {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.2mm;
+      line-height: 1;
+      overflow: hidden;
+    }
+
+    .d-jawa {
+      font-family: var(--font-mono);
+      font-size: calc(var(--sub-size) - 0.25pt);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-umber);
+      letter-spacing: -0.06em;
+      word-spacing: -0.22em;
+      white-space: nowrap;
+    }
+
+    .d-jawa.jawa-start {
+      color: var(--accent-forest);
+      font-weight: 700;
+    }
+
+    .d-china {
+      font-family: var(--font-mono);
+      font-size: calc(var(--sub-size) - 0.25pt);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-stone);
+      letter-spacing: -0.06em;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .d-china.hanzi {
+      font-family: 'Microsoft YaHei', 'Noto Serif SC', 'SimSun', sans-serif;
+      font-size: calc(var(--sub-size) - 0.35pt);
+      letter-spacing: -0.05em;
+    }
+
+    .d-china.cn-start {
+      color: var(--accent-vermilion);
+      font-weight: 700;
+    }
+
+    .d-china.cn-wide {
+      font-size: calc(var(--sub-size) - 0.45pt);
+      letter-spacing: -0.09em;
+    }
+
+    .d-china.cn-full {
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    /* ===== Bottom Archival Ledger (Tanggal Merah & Referensi) ===== */
+    .footer-ledger {
+      border-top: 1.1pt solid var(--ink-charcoal);
+      padding-top: 1.6mm;
+      display: grid;
+      grid-template-columns: 1.18fr 1.18fr 0.92fr 1.12fr;
+      gap: 3mm;
+      flex-shrink: 0;
+    }
+
+    .sheet.fmt-a4-landscape .footer-ledger,
+    .sheet.fmt-f4-landscape .footer-ledger {
+      padding-top: 1.2mm;
+      gap: 3.5mm;
+    }
+
+    .f-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65mm;
+      min-width: 0;
+    }
+
+    .f-title {
+      font-family: var(--font-mono);
+      font-size: 5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-charcoal);
+      padding-bottom: 0.45mm;
+      border-bottom: 0.5pt solid var(--rule-warm);
+      display: flex;
+      align-items: center;
+      gap: 1mm;
+    }
+
+    .f-title .dot {
+      display: inline-block;
+      width: 1.4mm;
+      height: 1.4mm;
+      border-radius: 50%;
+      background: var(--accent-vermilion);
+    }
+
+    .f-title .dot.cuti { background: var(--accent-cuti); }
+    .f-title .dot.info { background: var(--accent-forest); }
+
+    .f-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.36mm;
+    }
+
+    .f-list li {
+      font-size: var(--footer-size);
+      line-height: 1.2;
+      color: var(--ink-umber);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1mm;
+      align-items: baseline;
+    }
+
+    .f-date {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-vermilion);
+      white-space: nowrap;
+      font-size: calc(var(--footer-size) - 0.3pt);
+    }
+
+    .f-date.cuti {
+      color: var(--accent-cuti);
+    }
+
+    .f-date.info {
+      color: var(--accent-forest);
+    }
+
+    .f-name {
+      color: var(--ink-charcoal);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .f-meta-box {
+      margin-top: 0.5mm;
+      padding-top: 0.55mm;
+      border-top: 0.4pt dashed var(--rule-warm);
+      font-size: calc(var(--footer-size) - 0.35pt);
+      line-height: 1.28;
+      color: var(--ink-stone);
+    }
+
+    .f-meta-box strong {
+      color: var(--ink-charcoal);
+    }
+
+    /* ===== Screen-Only Day Detail Modal / Drawer ===== */
+    .inspector {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 310px;
+      background: #FBF9F4;
+      border: 1px solid var(--ink-charcoal);
+      box-shadow: 0 14px 34px rgba(27, 30, 28, 0.22);
+      padding: 13px 15px;
+      z-index: 200;
+      display: none;
+    }
+
+    .inspector.open {
+      display: block;
+    }
+
+    .ins-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--rule-warm);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+
+    .ins-date {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--ink-charcoal);
+    }
+
+    .ins-close {
+      background: none;
+      border: 1px solid var(--rule-warm);
+      color: var(--ink-umber);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      cursor: pointer;
+    }
+
+    .ins-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      padding: 3.5px 0;
+      border-bottom: 1px dashed var(--rule-subtle);
+      gap: 10px;
+    }
+
+    .ins-row span:first-child {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--ink-stone);
+    }
+
+    .ins-row span:last-child {
+      font-weight: 600;
+      text-align: right;
+      color: var(--ink-charcoal);
+    }
+
+    .ins-note {
+      margin-top: 8px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--accent-vermilion);
+      font-weight: 600;
+    }
+
+    /* ===== Print Rules (Strict 1 Sheet HVS) ===== */
+    @media print {
+      html, body {
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .studio-bar,
+      .screen-hint,
+      .inspector {
+        display: none !important;
+      }
+
+      .stage {
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+      }
+
+      .sheet {
+        box-shadow: none !important;
+        margin: 0 !important;
+        break-inside: avoid;
+        page-break-after: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-bar">
+    <div class="studio-brand">
+      <strong>Kalender Atlas 2027</strong>
+      <span>Masehi · Jawa · Tionghoa · 1 Lembar HVS</span>
+    </div>
+
+    <div class="studio-controls">
+      <a href="index.html" style="font-size:12px;font-weight:700;color:#1D5C3F;text-decoration:none;border:1px solid #8DC2A7;background:#E7F3EC;padding:6px 10px;border-radius:4px;">← Mode HP Lansia</a>
+      <div class="ctrl-group">
+        <label for="opt-paper">Kertas HVS</label>
+        <select id="opt-paper">
+          <option value="a4-portrait" selected>A4 Potret (210 × 297 mm)</option>
+          <option value="f4-portrait">F4 / Folio Potret (215 × 330 mm)</option>
+          <option value="a4-landscape">A4 Lanskap (297 × 210 mm)</option>
+          <option value="f4-landscape">F4 Lanskap (330 × 215 mm)</option>
+        </select>
+      </div>
+
+      <div class="ctrl-group">
+        <label for="opt-china">Format China</label>
+        <select id="opt-china">
+          <option value="num" selected>Angka (1/1, 15)</option>
+          <option value="hanzi">Aksara Hanzi (正月, 十五)</option>
+        </select>
+      </div>
+
+      <div class="ctrl-group">
+        <label for="opt-theme">Latar Kertas</label>
+        <select id="opt-theme">
+          <option value="hvs" selected>HVS Putih (Hemat Tinta)</option>
+          <option value="cream">Gading Editorial (#F5F1E6)</option>
+        </select>
+      </div>
+
+      <button class="btn-print" onclick="window.print()">
+        Cetak 1 Lembar HVS (Ctrl+P)
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="screen-hint">
+      Klik tanggal mana pun untuk melihat detail lengkap Weton, Wuku, Bulan Jawa, Tanggal Lunar China, &amp; Keterangan Libur. Saat mencetak, pastikan skala <strong>100%</strong> &amp; margin <strong>None</strong>.
+    </div>
+
+    <section id="calendar-sheet" class="sheet theme-hvs">
+      <!-- Masthead -->
+      <header class="masthead">
+        <div class="mast-left">
+          <div class="mast-year">2027</div>
+          <div class="mast-title-wrap">
+            <div class="mast-kicker">Kalender Nusantara · 12 Bulan</div>
+            <div class="mast-sub">Masehi · Jawa Kurup Asapon · Imlek Astronomis</div>
+          </div>
+        </div>
+
+        <div class="mast-ledger">
+          <div class="ledger-chip">
+            <span class="lc-label">Jawa (Sultan Agung)</span>
+            <span class="lc-val jawa">1960 Be – 1961 Wawu</span>
+            <span class="lc-note">1 Sura 1961: Min Wage, 6 Jun</span>
+          </div>
+          <div class="ledger-chip">
+            <span class="lc-label">Tionghoa (Lunar)</span>
+            <span class="lc-val china">2578 Kongzili · 丁未 Kambing Api</span>
+            <span class="lc-note">Imlek 1/1: Sab, 6 Feb 2027</span>
+          </div>
+          <div class="ledger-chip">
+            <span class="lc-label">Libur Resmi RI</span>
+            <span class="lc-val">18 Libur + 8 Cuti Bersama</span>
+            <span class="lc-note">SKB 3 Menteri No. 1205/3/2 (2026)</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- 12 Months Grid -->
+      <div id="months-grid" class="months-grid"></div>
+
+      <!-- Footer Ledger -->
+      <footer class="footer-ledger">
+        <div class="f-col">
+          <div class="f-title"><span class="dot"></span>Hari Libur Nasional (1–9)</div>
+          <ul id="hol-col-1" class="f-list"></ul>
+        </div>
+        <div class="f-col">
+          <div class="f-title"><span class="dot"></span>Hari Libur Nasional (10–18)</div>
+          <ul id="hol-col-2" class="f-list"></ul>
+        </div>
+        <div class="f-col">
+          <div class="f-title"><span class="dot cuti"></span>Cuti Bersama 2027 (8 Hari)</div>
+          <ul id="cuti-col" class="f-list"></ul>
+        </div>
+        <div class="f-col">
+          <div class="f-title"><span class="dot info"></span>Hari Raya Tionghoa &amp; Panduan</div>
+          <ul id="culture-col" class="f-list"></ul>
+          <div class="f-meta-box">
+            <strong>Pasaran:</strong> Lg=Legi · Ph=Pahing · Pn=Pon · Wg=Wage · Kl=Kliwon · Hijau = tgl 1 Jawa · Merah = tgl 1 China (CST). 1 Ramadan/Idulfitri/Iduladha tetap merujuk Sidang Isbat Kemenag RI.
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Interactive Screen-Only Date Inspector -->
+  <aside id="inspector" class="inspector" aria-live="polite">
+    <div class="ins-head">
+      <div id="ins-date" class="ins-date">1 Januari 2027</div>
+      <button id="ins-close" class="ins-close">Tutup</button>
+    </div>
+    <div class="ins-row"><span>Hari</span><span id="ins-day">-</span></div>
+    <div class="ins-row"><span>Kalender Jawa</span><span id="ins-jawa">-</span></div>
+    <div class="ins-row"><span>Wuku &amp; Neptu</span><span id="ins-wuku">-</span></div>
+    <div class="ins-row"><span>Kalender China</span><span id="ins-china">-</span></div>
+    <div id="ins-note" class="ins-note"></div>
+  </aside>
+
+  <script>
+    (() => {
+      // =========================================================================
+      // 1. VERIFIED DATA SOURCES FOR 2027
+      // =========================================================================
+
+      const MONTH_NAMES = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      const WEEKDAY_FULL = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const WEEKDAY_SHORT = ['MIN', 'SEN', 'SEL', 'RAB', 'KAM', 'JUM', 'SAB'];
+      const WEEKDAY_NEPTU = [5, 4, 3, 7, 8, 6, 9];
+
+      // Javanese Kurup Asapon (1960 Be & 1961 Wawu)
+      // Anchor: 1 Sura 1960 Be = 17 Juni 2026 (Rabu Kliwon, Wuku Kurantil? Wait: let's anchor Wuku directly on 1 Jan 2027 = Julungwangi!)
+      const PASARAN_FULL = ['Legi', 'Pahing', 'Pon', 'Wage', 'Kliwon'];
+      const PASARAN_CODE = ['Lg', 'Ph', 'Pn', 'Wg', 'Kl'];
+      const PASARAN_NEPTU = [5, 9, 7, 4, 8];
+
+      const WUKU_NAMES = [
+        'Sinta', 'Landep', 'Wukir', 'Kurantil', 'Tolu', 'Gumbreg', 'Warigalit', 'Warigagung',
+        'Julungwangi', 'Sungsang', 'Galungan', 'Kuningan', 'Langkir', 'Mandasiya', 'Julungpujut',
+        'Pahang', 'Kuruwelut', 'Marakeh', 'Tambir', 'Medangkungan', 'Maktal', 'Wuye',
+        'Manahil', 'Prangbakat', 'Bala', 'Wugu', 'Wayang', 'Kulawu', 'Dukut', 'Watugunung'
+      ];
+
+      const JAWA_MONTHS = [
+        ['Sura', 'Sura', 30],
+        ['Sapar', 'Sapar', 29],
+        ['Mulud', 'Mulud', 30],
+        ['Bakda Mulud', 'B.Mulud', 29],
+        ['Jumadilawal', 'J.Awal', 30],
+        ['Jumadilakir', 'J.Akir', 29],
+        ['Rejeb', 'Rejeb', 30],
+        ['Ruwah', 'Ruwah', 29],
+        ['Pasa', 'Pasa', 30],
+        ['Sawal', 'Sawal', 29],
+        ['Selo', 'Selo', 30],
+        ['Besar', 'Besar', 29]
+      ];
+
+      // Chinese Lunar Calendar Months (Astronomical New Moon in CST UTC+8, USNO/HKO)
+      const CN_MONTH_STARTS = [
+        { date: '2026-12-09', m: 11, y: 2577, roman: 'XI',   hanziMonth: '冬月', label: 'Bulan XI 2577' },
+        { date: '2027-01-08', m: 12, y: 2577, roman: 'XII',  hanziMonth: '腊月', label: 'Bulan XII 2577' },
+        { date: '2027-02-06', m: 1,  y: 2578, roman: 'I',    hanziMonth: '正月', label: 'Bulan I 2578 (丁未)' },
+        { date: '2027-03-08', m: 2,  y: 2578, roman: 'II',   hanziMonth: '二月', label: 'Bulan II 2578' },
+        { date: '2027-04-07', m: 3,  y: 2578, roman: 'III',  hanziMonth: '三月', label: 'Bulan III 2578' },
+        { date: '2027-05-06', m: 4,  y: 2578, roman: 'IV',   hanziMonth: '四月', label: 'Bulan IV 2578' },
+        { date: '2027-06-05', m: 5,  y: 2578, roman: 'V',    hanziMonth: '五月', label: 'Bulan V 2578' },
+        { date: '2027-07-04', m: 6,  y: 2578, roman: 'VI',   hanziMonth: '六月', label: 'Bulan VI 2578' },
+        { date: '2027-08-02', m: 7,  y: 2578, roman: 'VII',  hanziMonth: '七月', label: 'Bulan VII 2578' },
+        { date: '2027-09-01', m: 8,  y: 2578, roman: 'VIII', hanziMonth: '八月', label: 'Bulan VIII 2578' },
+        { date: '2027-09-30', m: 9,  y: 2578, roman: 'IX',   hanziMonth: '九月', label: 'Bulan IX 2578' },
+        { date: '2027-10-29', m: 10, y: 2578, roman: 'X',    hanziMonth: '十月', label: 'Bulan X 2578' },
+        { date: '2027-11-28', m: 11, y: 2578, roman: 'XI',   hanziMonth: '冬月', label: 'Bulan XI 2578' },
+        { date: '2027-12-28', m: 12, y: 2578, roman: 'XII',  hanziMonth: '腊月', label: 'Bulan XII 2578' },
+        { date: '2028-01-26', m: 1,  y: 2579, roman: 'I',    hanziMonth: '正月', label: 'Bulan I 2579' }
+      ];
+
+      const CN_DAY_HANZI = [
+        '', '初一', '初二', '初三', '初四', '初五', '初六', '初七', '初八', '初九', '初十',
+        '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
+        '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十'
+      ];
+
+      // SKB 3 Menteri: 18 Hari Libur Nasional 2027
+      const NATIONAL_HOLIDAYS = [
+        { date: '2027-01-01', shortDate: '1 Jan',  name: 'Tahun Baru 2027 Masehi' },
+        { date: '2027-01-05', shortDate: '5 Jan',  name: 'Isra Mikraj Nabi Muhammad SAW 1448H' },
+        { date: '2027-02-06', shortDate: '6 Feb',  name: 'Tahun Baru Imlek 2578 Kongzili' },
+        { date: '2027-03-08', shortDate: '8 Mar',  name: 'Hari Suci Nyepi (Saka 1949)' },
+        { date: '2027-03-10', shortDate: '10 Mar', name: 'Hari Raya Idulfitri 1448H (Hari 1)' },
+        { date: '2027-03-11', shortDate: '11 Mar', name: 'Hari Raya Idulfitri 1448H (Hari 2)' },
+        { date: '2027-03-26', shortDate: '26 Mar', name: 'Wafat Yesus Kristus' },
+        { date: '2027-03-28', shortDate: '28 Mar', name: 'Kebangkitan Yesus Kristus (Paskah)' },
+        { date: '2027-05-01', shortDate: '1 Mei',  name: 'Hari Buruh Internasional' },
+        { date: '2027-05-06', shortDate: '6 Mei',  name: 'Kenaikan Yesus Kristus' },
+        { date: '2027-05-17', shortDate: '17 Mei', name: 'Hari Raya Iduladha 1448H' },
+        { date: '2027-05-20', shortDate: '20 Mei', name: 'Hari Raya Waisak 2571 BE' },
+        { date: '2027-06-01', shortDate: '1 Jun',  name: 'Hari Lahir Pancasila' },
+        { date: '2027-06-06', shortDate: '6 Jun',  name: 'Tahun Baru Islam 1449H / 1 Sura 1961' },
+        { date: '2027-08-15', shortDate: '15 Agu', name: 'Maulid Nabi Muhammad SAW 1449H' },
+        { date: '2027-08-17', shortDate: '17 Agu', name: 'Proklamasi Kemerdekaan RI' },
+        { date: '2027-12-25', shortDate: '25 Des', name: 'Kelahiran Yesus Kristus (Natal)' },
+        { date: '2027-12-26', shortDate: '26 Des', name: 'Isra Mikraj Nabi Muhammad SAW 1449H' }
+      ];
+
+      // SKB 3 Menteri: 8 Hari Cuti Bersama 2027
+      const CUTI_BERSAMA = [
+        { date: '2027-02-05', shortDate: '5 Feb',  name: 'Cuti Bersama Imlek 2578 Kongzili' },
+        { date: '2027-03-09', shortDate: '9 Mar',  name: 'Cuti Bersama Idulfitri 1448H' },
+        { date: '2027-03-12', shortDate: '12 Mar', name: 'Cuti Bersama Idulfitri 1448H' },
+        { date: '2027-03-15', shortDate: '15 Mar', name: 'Cuti Bersama Idulfitri 1448H' },
+        { date: '2027-03-25', shortDate: '25 Mar', name: 'Cuti Bersama Wafat Yesus Kristus' },
+        { date: '2027-05-18', shortDate: '18 Mei', name: 'Cuti Bersama Iduladha 1448H' },
+        { date: '2027-05-19', shortDate: '19 Mei', name: 'Cuti Bersama Waisak 2571 BE' },
+        { date: '2027-12-24', shortDate: '24 Des', name: 'Cuti Bersama Natal' }
+      ];
+
+      // Traditional Chinese Festivals & Solar Terms 2027
+      const CHINESE_FESTIVALS = {
+        '2027-02-04': { shortDate: '4 Feb',  name: 'Lichun (立春 · Awal Musim Semi)' },
+        '2027-02-06': { shortDate: '6 Feb',  name: 'Imlek 2578 (正月初一 · Shio Kambing Api)' },
+        '2027-02-20': { shortDate: '20 Feb', name: 'Cap Go Meh / Yuanxiao (正月十五)' },
+        '2027-04-05': { shortDate: '5 Apr',  name: 'Ceng Beng / Qingming (清明 · Ziarah)' },
+        '2027-06-09': { shortDate: '9 Jun',  name: 'Peh Cun / Duanwu (五月初五 · Perahu Naga)' },
+        '2027-08-08': { shortDate: '8 Agu',  name: 'Qixi (七月初七)' },
+        '2027-08-16': { shortDate: '16 Agu', name: 'Cioko / Zhongyuan (七月十五)' },
+        '2027-09-15': { shortDate: '15 Sep', name: 'Kue Bulan / Zhongqiu (八月十五)' },
+        '2027-10-08': { shortDate: '8 Okt',  name: 'Chongyang (九月初九)' },
+        '2027-12-22': { shortDate: '22 Des', name: 'Dongzhi (冬至 · Sembahyang Ronde)' }
+      };
+
+      // =========================================================================
+      // 2. PRECOMPUTE ALL 365 DAYS OF 2027
+      // =========================================================================
+      function toISO(y, mZero, d) {
+        const mm = String(mZero + 1).padStart(2, '0');
+        const dd = String(d).padStart(2, '0');
+        return `${y}-${mm}-${dd}`;
+      }
+
+      function addDaysUTC(iso, n) {
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d + n));
+        return dt.toISOString().slice(0, 10);
+      }
+
+      // Build Jawa map from 17 Jun 2026 (1 Sura 1960 Be = Rabu Kliwon)
+      const jawaMap = new Map();
+      {
+        let cur = '2026-06-17';
+        let pIdx = 4; // Kliwon
+        const jYears = [
+          { num: 1960, name: 'Be' },
+          { num: 1961, name: 'Wawu' }
+        ];
+        for (const jy of jYears) {
+          for (const [mName, mShort, mLen] of JAWA_MONTHS) {
+            for (let d = 1; d <= mLen; d++) {
+              jawaMap.set(cur, {
+                day: d,
+                month: mName,
+                monthShort: mShort,
+                yearNum: jy.num,
+                yearName: jy.name,
+                pasaranFull: PASARAN_FULL[pIdx],
+                pasaranCode: PASARAN_CODE[pIdx],
+                pasaranNeptu: PASARAN_NEPTU[pIdx]
+              });
+              cur = addDaysUTC(cur, 1);
+              pIdx = (pIdx + 1) % 5;
+            }
+          }
+        }
+      }
+
+      // Build China lunar map
+      const chinaMap = new Map();
+      for (let i = 0; i < CN_MONTH_STARTS.length - 1; i++) {
+        const curM = CN_MONTH_STARTS[i];
+        const nextDate = CN_MONTH_STARTS[i + 1].date;
+        let cur = curM.date;
+        let day = 1;
+        while (cur < nextDate) {
+          chinaMap.set(cur, {
+            day,
+            monthNum: curM.m,
+            yearNum: curM.y,
+            roman: curM.roman,
+            hanziMonth: curM.hanziMonth,
+            hanziDay: CN_DAY_HANZI[day],
+            label: curM.label
+          });
+          cur = addDaysUTC(cur, 1);
+          day++;
+        }
+      }
+
+      // Build Holiday/Cuti lookup
+      const holMap = new Map();
+      NATIONAL_HOLIDAYS.forEach((h, idx) => holMap.set(h.date, { ...h, num: idx + 1 }));
+      const cutiMap = new Map();
+      CUTI_BERSAMA.forEach((c) => cutiMap.set(c.date, c));
+
+      // Compute Wuku from anchor: Sun 27 Dec 2026 = Julungwangi (index 8)
+      function getWuku(iso) {
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = Date.UTC(y, m - 1, d);
+        const anchor = Date.UTC(2026, 11, 27);
+        const diffDays = Math.round((dt - anchor) / 86400000);
+        const weekOffset = Math.floor(diffDays / 7);
+        const idx = ((8 + weekOffset) % 30 + 30) % 30;
+        return WUKU_NAMES[idx];
+      }
+
+      // =========================================================================
+      // 3. RENDER 12 MONTHS + FOOTER
+      // =========================================================================
+      const monthsGridEl = document.getElementById('months-grid');
+      let currentChinaMode = 'num';
+
+      function getMonthMeta(monthIndex) {
+        const daysInMonth = new Date(Date.UTC(2027, monthIndex + 1, 0)).getUTCDate();
+        const jEntries = [];
+        const cEntries = [];
+        let jPrev = null;
+        let cPrev = null;
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = toISO(2027, monthIndex, d);
+          const j = jawaMap.get(iso);
+          const c = chinaMap.get(iso);
+
+          if (!jPrev || j.month !== jPrev.month) {
+            jEntries.push({
+              day: d,
+              isStart: j.day === 1,
+              monthShort: j.monthShort,
+              yearNum: j.yearNum,
+              yearName: j.yearName
+            });
+          }
+          jPrev = j;
+
+          if (!cPrev || c.monthNum !== cPrev.monthNum) {
+            cEntries.push({
+              day: d,
+              isStart: c.day === 1,
+              roman: c.roman,
+              yearNum: c.yearNum,
+              hanziMonth: c.hanziMonth
+            });
+          }
+          cPrev = c;
+        }
+
+        // Format Jawa header span (tampilkan tanggal Masehi hanya jika tgl 1 bulan Jawa jatuh di bulan ini)
+        const jStr = jEntries.map((e, i) => (e.isStart && (i > 0 || e.day === 1)) ? `${e.monthShort}(${e.day})` : e.monthShort).join(' · ');
+        const lastJ = jEntries[jEntries.length - 1];
+        const jHeader = `${jStr} · ${lastJ.yearNum} ${lastJ.yearName}`;
+
+        // Format China header span (tampilkan tanggal Masehi hanya jika tgl 1 bulan Imlek jatuh di bulan ini)
+        const cStr = cEntries.map((e, i) => (e.isStart && (i > 0 || e.day === 1)) ? `${e.roman}(${e.day})` : e.roman).join(' · ');
+        const lastC = cEntries[cEntries.length - 1];
+        const cHeader = `Imlek ${cStr} · ${lastC.yearNum}`;
+
+        return { jHeader, cHeader };
+      }
+
+      function renderCalendar() {
+        monthsGridEl.innerHTML = '';
+
+        for (let m = 0; m < 12; m++) {
+          const block = document.createElement('article');
+          block.className = 'month-block';
+
+          const { jHeader, cHeader } = getMonthMeta(m);
+          const head = document.createElement('div');
+          head.className = 'month-head';
+          head.innerHTML = `
+            <div class="month-name-wrap">
+              <span class="month-idx">${String(m + 1).padStart(2, '0')}</span>
+              <h2 class="month-name">${MONTH_NAMES[m]}</h2>
+            </div>
+            <div class="month-meta">
+              <span class="meta-jawa">${jHeader}</span>
+              <span class="meta-china">${cHeader}</span>
+            </div>
+          `;
+          block.appendChild(head);
+
+          // Weekday header
+          const wdRow = document.createElement('div');
+          wdRow.className = 'weekdays';
+          WEEKDAY_SHORT.forEach((lbl, idx) => {
+            const span = document.createElement('span');
+            span.className = 'wd' + (idx === 0 ? ' sun' : idx === 6 ? ' sat' : '');
+            span.textContent = lbl;
+            wdRow.appendChild(span);
+          });
+          block.appendChild(wdRow);
+
+          // 42 cells (6 rows x 7 cols)
+          const daysGrid = document.createElement('div');
+          daysGrid.className = 'days-grid';
+
+          const firstDow = new Date(Date.UTC(2027, m, 1)).getUTCDay();
+          const daysInMonth = new Date(Date.UTC(2027, m + 1, 0)).getUTCDate();
+
+          for (let slot = 0; slot < 42; slot++) {
+            const dayNum = slot - firstDow + 1;
+            const cell = document.createElement('div');
+
+            if (dayNum < 1 || dayNum > daysInMonth) {
+              cell.className = 'day-cell empty';
+              daysGrid.appendChild(cell);
+              continue;
+            }
+
+            const iso = toISO(2027, m, dayNum);
+            const dow = slot % 7;
+            const j = jawaMap.get(iso);
+            const c = chinaMap.get(iso);
+            const hol = holMap.get(iso);
+            const cuti = cutiMap.get(iso);
+            const cnFest = CHINESE_FESTIVALS[iso];
+
+            let cls = 'day-cell';
+            if (dow === 0) cls += ' is-sunday';
+            if (dow === 6) cls += ' is-saturday';
+            if (hol) cls += ' is-holiday';
+            else if (cuti) cls += ' is-cuti';
+            cell.className = cls;
+
+            // Top badge
+            let badgeHtml = '';
+            if (hol) {
+              badgeHtml = `<span class="d-badge hol" title="${hol.name}">${hol.num}</span>`;
+            } else if (cuti) {
+              badgeHtml = `<span class="d-badge cuti" title="${cuti.name}">CB</span>`;
+            } else if (cnFest) {
+              badgeHtml = `<span class="d-badge cn-fest" title="${cnFest.name}">✦</span>`;
+            }
+
+            // China display string
+            let chinaText = '';
+            let chinaCls = 'd-china';
+            if (currentChinaMode === 'hanzi') {
+              chinaCls += ' hanzi';
+              chinaText = c.day === 1 ? c.hanziMonth : c.hanziDay;
+            } else {
+              chinaText = c.day === 1 ? `${c.monthNum}/1` : String(c.day);
+              if (chinaText.length >= 4) chinaCls += ' cn-wide';
+            }
+            if (c.day === 1) chinaCls += ' cn-start';
+            else if (c.day === 15) chinaCls += ' cn-full';
+
+            const jawaCls = j.day === 1 ? 'd-jawa jawa-start' : 'd-jawa';
+            const jawaText = `${j.day} ${j.pasaranCode}`;
+
+            cell.innerHTML = `
+              <div class="day-top">
+                <span class="d-num">${dayNum}</span>
+                ${badgeHtml}
+              </div>
+              <div class="day-bot">
+                <span class="${jawaCls}">${jawaText}</span>
+                <span class="${chinaCls}">${chinaText}</span>
+              </div>
+            `;
+
+            cell.addEventListener('click', () => openInspector(iso, dayNum, m, dow, j, c, hol, cuti, cnFest));
+            daysGrid.appendChild(cell);
+          }
+
+          block.appendChild(daysGrid);
+          monthsGridEl.appendChild(block);
+        }
+      }
+
+      function renderFooter() {
+        const col1 = document.getElementById('hol-col-1');
+        const col2 = document.getElementById('hol-col-2');
+        const cutiCol = document.getElementById('cuti-col');
+        const cultureCol = document.getElementById('culture-col');
+
+        NATIONAL_HOLIDAYS.slice(0, 9).forEach((h, i) => {
+          const li = document.createElement('li');
+          li.innerHTML = `<span class="f-date">${i + 1}. ${h.shortDate}</span><span class="f-name">${h.name}</span>`;
+          col1.appendChild(li);
+        });
+
+        NATIONAL_HOLIDAYS.slice(9).forEach((h, i) => {
+          const li = document.createElement('li');
+          li.innerHTML = `<span class="f-date">${i + 10}. ${h.shortDate}</span><span class="f-name">${h.name}</span>`;
+          col2.appendChild(li);
+        });
+
+        CUTI_BERSAMA.forEach((c) => {
+          const li = document.createElement('li');
+          li.innerHTML = `<span class="f-date cuti">${c.shortDate}</span><span class="f-name">${c.name}</span>`;
+          cutiCol.appendChild(li);
+        });
+
+        const keyMoments = [
+          { d: '6 Feb',  n: 'Imlek 2578 (1/1) · Kambing Api 丁未' },
+          { d: '20 Feb', n: 'Cap Go Meh / Yuanxiao (1/15)' },
+          { d: '5 Apr',  n: 'Ceng Beng / Qingming (清明)' },
+          { d: '9 Jun',  n: 'Peh Cun / Duanwu (5/5)' },
+          { d: '16 Agu', n: 'Cioko / Zhongyuan (7/15)' },
+          { d: '15 Sep', n: 'Kue Bulan / Zhongqiu (8/15)' },
+          { d: '22 Des', n: 'Dongzhi / Sembahyang Ronde (冬至)' }
+        ];
+        keyMoments.forEach((km) => {
+          const li = document.createElement('li');
+          li.innerHTML = `<span class="f-date info">${km.d}</span><span class="f-name">${km.n}</span>`;
+          cultureCol.appendChild(li);
+        });
+      }
+
+      // =========================================================================
+      // 4. INTERACTIVE INSPECTOR & PRINT CONTROLS
+      // =========================================================================
+      const inspectorEl = document.getElementById('inspector');
+      function openInspector(iso, dayNum, mIdx, dow, j, c, hol, cuti, cnFest) {
+        const wuku = getWuku(iso);
+        const neptu = WEEKDAY_NEPTU[dow] + j.pasaranNeptu;
+        document.getElementById('ins-date').textContent = `${dayNum} ${MONTH_NAMES[mIdx]} 2027`;
+        document.getElementById('ins-day').textContent = `${WEEKDAY_FULL[dow]} ${j.pasaranFull}`;
+        document.getElementById('ins-jawa').textContent = `${j.day} ${j.month} ${j.yearNum} (${j.yearName})`;
+        document.getElementById('ins-wuku').textContent = `Wuku ${wuku} · Neptu ${neptu}`;
+        document.getElementById('ins-china').textContent = `${c.hanziMonth}${c.hanziDay} (Bln ${c.monthNum} Tgl ${c.day}, ${c.yearNum})`;
+
+        const notes = [];
+        if (hol) notes.push(`Libur Nasional (#${hol.num}): ${hol.name}`);
+        if (cuti) notes.push(cuti.name);
+        if (cnFest) notes.push(`Tradisi Tionghoa: ${cnFest.name}`);
+        if (iso === '2027-06-06') notes.push('Tahun Baru Jawa 1 Sura 1961 Wawu');
+        document.getElementById('ins-note').textContent = notes.join(' · ');
+
+        inspectorEl.classList.add('open');
+      }
+
+      document.getElementById('ins-close').addEventListener('click', () => {
+        inspectorEl.classList.remove('open');
+      });
+
+      const sheetEl = document.getElementById('calendar-sheet');
+      const dynamicPageStyle = document.getElementById('dynamic-page-style');
+      const optPaper = document.getElementById('opt-paper');
+      const optChina = document.getElementById('opt-china');
+      const optTheme = document.getElementById('opt-theme');
+
+      const PAGE_SIZES = {
+        'a4-portrait': '210mm 297mm',
+        'f4-portrait': '215mm 330mm',
+        'a4-landscape': '297mm 210mm',
+        'f4-landscape': '330mm 215mm'
+      };
+
+      function applySettings() {
+        const paper = optPaper.value;
+        const theme = optTheme.value;
+        currentChinaMode = optChina.value;
+
+        sheetEl.className = `sheet theme-${theme}` + (paper !== 'a4-portrait' ? ` fmt-${paper}` : '');
+        dynamicPageStyle.textContent = `@page { size: ${PAGE_SIZES[paper]}; margin: 0; }`;
+        renderCalendar();
+      }
+
+      optPaper.addEventListener('change', applySettings);
+      optChina.addEventListener('change', applySettings);
+      optTheme.addEventListener('change', applySettings);
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('paper') && PAGE_SIZES[params.get('paper')]) optPaper.value = params.get('paper');
+      if (params.get('china') === 'hanzi' || params.get('china') === 'num') optChina.value = params.get('china');
+      if (params.get('theme') === 'cream' || params.get('theme') === 'hvs') optTheme.value = params.get('theme');
+
+      renderFooter();
+      applySettings();
+    })();
+  </script>
+</body>
+</html>

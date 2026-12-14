@@ -1,0 +1,16 @@
+{
+  "name": "kalender-2027-lansia",
+  "version": "1.0.0",
+  "description": "Aplikasi APK Kalender 2027 ramah lansia (Masehi, Jawa, Tionghoa, dan Tanggal Merah RI) dengan Capacitor Android.",
+  "scripts": {
+    "cap:sync": "npx cap sync android",
+    "apk:debug": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/core": "^7.4.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.0"
+  }
+}

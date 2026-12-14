@@ -1,0 +1,24 @@
+{
+  "name": "Kalender 2027 — Nenek & Kakek",
+  "short_name": "Kalender 2027",
+  "description": "Kalender 2027 ramah lansia dengan penanggalan Masehi, Jawa, Tionghoa, dan Tanggal Merah resmi.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F5F1E6",
+  "theme_color": "#B8291B",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

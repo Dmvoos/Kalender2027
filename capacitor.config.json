@@ -1,0 +1,9 @@
+{
+  "appId": "id.kalender.lansia2027",
+  "appName": "Kalender 2027",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#F5F1E6",
+    "allowMixedContent": false
+  }
+}
