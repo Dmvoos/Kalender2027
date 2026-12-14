@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -50,3 +53,17 @@ jobs:
           name: Kalender-2027-Nenek-Kakek-APK
           path: Kalender-2027-Nenek-Kakek.apk
           retention-days: 90
+
+      - name: Publish APK to GitHub Releases
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0.0"
+          APK_FILE="Kalender-2027-Nenek-Kakek.apk"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_FILE" --clobber
+          else
+            gh release create "$TAG" "$APK_FILE" \
+              --title "Kalender 2027 — Nenek & Kakek (v1.0.0)" \
+              --notes "Aplikasi APK Kalender 2027 ramah lansia (Masehi, Jawa Kurup Asapon, Tionghoa/Imlek, dan Tanggal Merah resmi RI). Langsung ketuk file .apk di bawah untuk mengunduh dan memasang di HP Android."
+          fi
